@@ -83,7 +83,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
 /*! https://mths.be/cssesc v3.0.0 by @mathias */
 
 
-    const STORAGE_KEY = 'registro_olio_olive_scuola_v5';
+    const STORAGE_KEY = 'registro_olio_olive_scuola_v6';
     const OIL_DENSITY = 0.916;
     let lastOilInputSource = 'kg';
 
@@ -1374,7 +1374,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
  cards.forEach(c=>{ const b=document.createElement('button'); b.type='button';
   b.style.cssText='background:#fff;border:3px solid '+c[3]+';border-radius:1.2rem;padding:1.1rem .4rem;font-weight:900;font-size:1rem;display:flex;flex-direction:column;align-items:center;gap:.6rem';
   b.innerHTML='<span style="font-size:2.6rem">'+c[1]+'</span><span>'+c[2]+'</span>';
-  b.onclick=()=>{ if(c[0]==='aggiungi'){let d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#f4fbf0;z-index:99999;padding:2rem 1.2rem;display:flex;flex-direction:column;gap:1rem';d.innerHTML='<h2 style="text-align:center;font-size:1.6rem">🌿 Aggiungi campagna</h2><input id="nuovaCampInput" placeholder="Nome campagna" style="width:100%;padding:1rem;border:2px solid #4a7c2f;border-radius:14px;box-sizing:border-box;font-weight:800;font-size:1.1rem"><button id="salvaCampBtn" style="background:#16a34a;color:#fff;border:0;border-radius:14px;padding:1.1rem;font-weight:900;font-size:1.05rem">✅ Salva campagna</button><button id="annullaCampBtn" style="background:#334155;color:#fff;border:0;border-radius:14px;padding:1rem;font-weight:900">Annulla</button>';document.body.appendChild(d);let inp=d.querySelector('#nuovaCampInput');inp.focus();d.querySelector('#annullaCampBtn').onclick=()=>d.remove();d.querySelector('#salvaCampBtn').onclick=()=>{let n=inp.value.trim();if(n){let a=JSON.parse(localStorage.getItem('campagneScuola2')||'[]');a.push(n);localStorage.setItem('campagneScuola2',JSON.stringify(a));location.reload()}};return;} home.style.display='none'; Object.values(panels).forEach(p=>p.style.display='none'); panels[c[0]].style.display=''; document.body.style.overflow=''; window.scrollTo(0,0); };
+  b.onclick=()=>{ if(c[0]==='aggiungi'){let d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#f4fbf0;z-index:99999;padding:2rem 1.2rem;display:flex;flex-direction:column;gap:1rem';d.innerHTML='<h2 style="text-align:center;font-size:1.6rem">🌿 Aggiungi campagna</h2><input id="nuovaCampInput" placeholder="Nome campagna" style="width:100%;padding:1rem;border:2px solid #4a7c2f;border-radius:14px;box-sizing:border-box;font-weight:800;font-size:1.1rem"><button id="salvaCampBtn" style="background:#16a34a;color:#fff;border:0;border-radius:14px;padding:1.1rem;font-weight:900;font-size:1.05rem">✅ Salva campagna</button><button id="annullaCampBtn" style="background:#334155;color:#fff;border:0;border-radius:14px;padding:1rem;font-weight:900">Annulla</button>';document.body.appendChild(d);let inp=d.querySelector('#nuovaCampInput');inp.focus();d.querySelector('#annullaCampBtn').onclick=()=>d.remove();d.querySelector('#salvaCampBtn').onclick=()=>{let n=inp.value.trim();if(n){let a=JSON.parse(localStorage.getItem('campagneScuola3')||'[]');a.push(n);localStorage.setItem('campagneScuola3',JSON.stringify(a));location.reload()}};return;} home.style.display='none'; Object.values(panels).forEach(p=>p.style.display='none'); panels[c[0]].style.display=''; document.body.style.overflow=''; window.scrollTo(0,0); };
   home.appendChild(b); });
  sec.insertBefore(home,sec.firstChild);
  kids[1].style.display='contents';
@@ -1426,20 +1426,20 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
 setTimeout(()=>{
  let home=document.getElementById('home-4'); if(!home)return;
- let c=JSON.parse(localStorage.getItem('campagneScuola2')||'[]');
+ let c=JSON.parse(localStorage.getItem('campagneScuola3')||'[]');
  c.forEach((n,i)=>{
   let d=document.createElement('div');
   d.style.cssText='background:#fff;border:3px solid #4a7c2f;border-radius:1.2rem;padding:1.1rem .4rem;text-align:center;font-weight:900;font-size:1rem;display:flex;flex-direction:column;align-items:center;gap:.6rem';
   d.innerHTML='<span style="font-size:2.6rem">🌿</span><span>'+n+'</span>';
   let bs=d.querySelectorAll('button');
-  bs[0].onclick=()=>{let nn=n;if(nn){c[i]=nn;localStorage.setItem('campagneScuola2',JSON.stringify(c))}};
-  bs[1].onclick=()=>{if(confirm('Eliminare '+n+'?')){c.splice(i,1);localStorage.setItem('campagneScuola2',JSON.stringify(c))}};
+  bs[0].onclick=()=>{let nn=n;if(nn){c[i]=nn;localStorage.setItem('campagneScuola3',JSON.stringify(c))}};
+  bs[1].onclick=()=>{if(confirm('Eliminare '+n+'?')){c.splice(i,1);localStorage.setItem('campagneScuola3',JSON.stringify(c))}};
   home.appendChild(d);
  });
 },900);
 
 setInterval(()=>{
- let c=JSON.parse(localStorage.getItem('campagneScuola2')||'[]');
+ let c=JSON.parse(localStorage.getItem('campagneScuola3')||'[]');
  [['btn-camp1',0],['btn-camp2',1]].forEach(([id,i])=>{let b=document.getElementById(id);if(b){b.style.display=c[i]?'':'none';if(c[i]&&b.textContent!==c[i])b.textContent=c[i]}});
  let anchor=document.getElementById('btn-camp1');
  if(anchor&&!document.getElementById('modCamp')){
@@ -1447,12 +1447,28 @@ setInterval(()=>{
   d.innerHTML='<button style="flex:1;background:#2563eb;color:#fff;border:0;border-radius:10px;padding:.6rem;font-weight:900">Rinomina campagna</button><button style="flex:1;background:#dc2626;color:#fff;border:0;border-radius:10px;padding:.6rem;font-weight:900">Elimina campagna</button>';
   anchor.parentElement.after(d);
   let bs=d.querySelectorAll('button');
-  bs[0].onclick=()=>{let c=JSON.parse(localStorage.getItem('campagneScuola2')||'[]');let i=window.__campSel||0;let d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#f4fbf0;z-index:99999;padding:2rem 1.2rem;display:flex;flex-direction:column;gap:1rem';d.innerHTML='<h2 style="text-align:center;font-size:1.6rem">✏️ Rinomina campagna</h2><input id="rinominaInput" style="width:100%;padding:1rem;border:2px solid #2563eb;border-radius:14px;box-sizing:border-box;font-weight:800;font-size:1.1rem"><button id="salvaNome" style="background:#16a34a;color:#fff;border:0;border-radius:14px;padding:1.1rem;font-weight:900">✅ Salva nome</button><button id="annullaNome" style="background:#334155;color:#fff;border:0;border-radius:14px;padding:1rem;font-weight:900">Annulla</button>';document.body.appendChild(d);let inp=d.querySelector('#rinominaInput');inp.value=c[i]||'';inp.focus();d.querySelector('#annullaNome').onclick=()=>d.remove();d.querySelector('#salvaNome').onclick=()=>{let n=inp.value.trim();if(n){c[i]=n;localStorage.setItem('campagneScuola2',JSON.stringify(c));d.remove()}}};
-  bs[1].onclick=()=>{let c=JSON.parse(localStorage.getItem('campagneScuola2')||'[]');let i=window.__campSel||0;let d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:1rem';d.innerHTML='<div style="background:#fff;border-radius:20px;padding:1.4rem;width:100%;max-width:420px;text-align:center"><h2>Eliminare '+(c[i]||'')+'?</h2><button id="okElimina" style="width:100%;background:#dc2626;color:#fff;border:0;border-radius:14px;padding:1.1rem;font-weight:900;margin:.6rem 0">OK, elimina</button><button id="annullaElimina" style="width:100%;background:#334155;color:#fff;border:0;border-radius:14px;padding:1rem;font-weight:900">Annulla</button></div>';document.body.appendChild(d);d.querySelector('#annullaElimina').onclick=()=>d.remove();d.querySelector('#okElimina').onclick=()=>{c.splice(i,1);localStorage.setItem('campagneScuola2',JSON.stringify(c));d.remove()}};
+  bs[0].onclick=()=>{let c=JSON.parse(localStorage.getItem('campagneScuola3')||'[]');let i=window.__campSel||0;let d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#f4fbf0;z-index:99999;padding:2rem 1.2rem;display:flex;flex-direction:column;gap:1rem';d.innerHTML='<h2 style="text-align:center;font-size:1.6rem">✏️ Rinomina campagna</h2><input id="rinominaInput" style="width:100%;padding:1rem;border:2px solid #2563eb;border-radius:14px;box-sizing:border-box;font-weight:800;font-size:1.1rem"><button id="salvaNome" style="background:#16a34a;color:#fff;border:0;border-radius:14px;padding:1.1rem;font-weight:900">✅ Salva nome</button><button id="annullaNome" style="background:#334155;color:#fff;border:0;border-radius:14px;padding:1rem;font-weight:900">Annulla</button>';document.body.appendChild(d);let inp=d.querySelector('#rinominaInput');inp.value=c[i]||'';inp.focus();d.querySelector('#annullaNome').onclick=()=>d.remove();d.querySelector('#salvaNome').onclick=()=>{let n=inp.value.trim();if(n){c[i]=n;localStorage.setItem('campagneScuola3',JSON.stringify(c));d.remove()}}};
+  bs[1].onclick=()=>{let c=JSON.parse(localStorage.getItem('campagneScuola3')||'[]');let i=window.__campSel||0;let d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:1rem';d.innerHTML='<div style="background:#fff;border-radius:20px;padding:1.4rem;width:100%;max-width:420px;text-align:center"><h2>Eliminare '+(c[i]||'')+'?</h2><button id="okElimina" style="width:100%;background:#dc2626;color:#fff;border:0;border-radius:14px;padding:1.1rem;font-weight:900;margin:.6rem 0">OK, elimina</button><button id="annullaElimina" style="width:100%;background:#334155;color:#fff;border:0;border-radius:14px;padding:1rem;font-weight:900">Annulla</button></div>';document.body.appendChild(d);d.querySelector('#annullaElimina').onclick=()=>d.remove();d.querySelector('#okElimina').onclick=()=>{c.splice(i,1);localStorage.setItem('campagneScuola3',JSON.stringify(c));d.remove()}};
  }
 },700)
 document.addEventListener('click',e=>{if(e.target.id==='btn-camp1')window.__campSel=0;if(e.target.id==='btn-camp2')window.__campSel=1})
 document.addEventListener('click',e=>{let b=e.target.closest('#btn-camp1,#btn-camp2');if(b){document.querySelectorAll('#btn-camp1,#btn-camp2').forEach(x=>x.style.outline='');b.style.outline='4px solid #16a34a';b.scrollIntoView({behavior:'smooth',block:'center'})}})
-setInterval(()=>{let c=JSON.parse(localStorage.getItem('campagneScuola2')||'[]');[['lavoro-btn-camp1',0],['lavoro-btn-camp2',1]].forEach(([id,i])=>{let b=document.getElementById(id);if(b){b.style.display=c[i]?'':'none';if(c[i]&&b.textContent!==c[i])b.textContent=c[i]}})},600)
+setInterval(()=>{let c=JSON.parse(localStorage.getItem('campagneScuola3')||'[]');[['lavoro-btn-camp1',0],['lavoro-btn-camp2',1]].forEach(([id,i])=>{let b=document.getElementById(id);if(b){b.style.display=c[i]?'':'none';if(c[i]&&b.textContent!==c[i])b.textContent=c[i]}})},600)
 setInterval(()=>{document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/Olive nette|Olive lorde|Olio netto/i.test(e.textContent)){let r=e.closest('div');if(r){r.style.textAlign='center';r.style.alignItems='center';r.style.justifyContent='center'}}})},700)
 setInterval(()=>{document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/Olive nette|Olive lorde|Olio netto/i.test(e.textContent)){let r=e.parentElement;while(r&&r.children.length<2)r=r.parentElement;if(r){r.style.display='flex';r.style.flexDirection='column';r.style.alignItems='center';r.style.textAlign='center';r.querySelectorAll('*').forEach(x=>x.style.textAlign='center')}}})},700)
+setInterval(()=>{
+ let c=JSON.parse(localStorage.getItem('campagneScuola3')||'[]');
+ document.querySelectorAll('*').forEach(e=>{
+  if(e.children.length===0){
+   let txt=e.textContent;
+   if(/CAMPAGNA1'?/.test(txt)) e.textContent=txt.replace(/CAMPAGNA1'?/g,c[0]||'');
+   if(/CAMPAGNA 2/.test(txt)) e.textContent=e.textContent.replace(/CAMPAGNA 2/g,c[1]||'');
+   if(/Campagna 1/.test(txt)) e.textContent=e.textContent.replace(/Campagna 1/g,c[0]||'');
+   if(/Campagna 2/.test(txt)) e.textContent=e.textContent.replace(/Campagna 2/g,c[1]||'');
+  }
+ });
+},800)
+setInterval(()=>{document.querySelectorAll('label,div').forEach(e=>{if(/Nome campagna/i.test(e.textContent)&&e.textContent.length<80)e.style.display='none'});document.querySelectorAll('input').forEach(i=>{if(/camp/i.test(i.id)&&/name|nome/i.test(i.id))i.style.display='none'})},800)
+setTimeout(()=>{let sec=document.getElementById('tab-impostazioni');if(sec&&!document.getElementById('legendaMisura')){let d=document.createElement('div');d.id='legendaMisura';d.style.cssText='background:#fff;border:2px solid #4a7c2f;border-radius:14px;padding:1rem;margin:1rem 0;text-align:center;font-weight:900';d.textContent='Legenda: 1 misura = 15 kg';sec.appendChild(d)}},900)
+setInterval(()=>{let sec=document.getElementById('tab-impostazioni');if(sec)sec.querySelectorAll('div').forEach(e=>{if(/100%|50%|Nome/i.test(e.textContent)&&e.textContent.length<120)e.style.display='none'})},700)
+setInterval(()=>{document.querySelectorAll('input').forEach(i=>{let lab=(i.closest('div')?.textContent||'');if(/kg.*misura|misura.*kg/i.test(lab)){i.value=15;i.readOnly=true;i.disabled=true}})},700)

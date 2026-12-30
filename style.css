@@ -57,4 +57,5 @@
 
 #tab-riepilogo .bg-sky-50{border:3px solid #f97316 !important}
 
-html,body{overflow-x:hidden!important} #home-4{max-height:calc(100vh - 260px);overflow:hidden}
+html,body{overflow-x:hidden!important}
+body>*{max-width:100%!important;width:100%!important}
