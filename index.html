@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Registro Olive &amp; Olio</title>
+  <!-- Tailwind CSS -->
+  
+  <!-- Font Inter -->
+
+  
+  
+<link rel="stylesheet" href="style.css"><script src="tailwind.js"></script></head>
+<body class="bg-yellow-50 text-slate-800 min-h-screen pb-10">
+
+  <!-- Intestazione Principale -->
+  <header class="safe-top sticky top-0 z-30 bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 text-white shadow-lg border-b-2 border-amber-400/70">
+    <div class="max-w-3xl mx-auto px-3 pt-4 pb-2.5">
+      <div class="flex flex-col gap-1.5 mb-2">
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-center">Registro Olive &amp; Olio</h1>
+        <div class="flex items-center justify-end gap-1.5 shrink-0">
+          <select id="header-year-select" onchange="switchYear(this.value)" title="Cambia annata di raccolta" class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-100 text-xs font-extrabold border border-amber-300/40 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-300 cursor-pointer">
+            <option value="2026" class="text-slate-900">2026/27</option>
+          </select>
+          <button type="button" onclick="promptNewYear()" title="Aggiungi nuovo anno" class="w-7 h-7 rounded-full bg-amber-400/25 hover:bg-amber-400/40 text-amber-100 border border-amber-300/40 text-sm font-extrabold flex items-center justify-center shadow-sm transition">+</button>
+        </div>
+      </div>
+
+      <!-- Menu a 5 Schede -->
+      <nav class="grid grid-cols-5 gap-1 bg-black/25 p-1 rounded-2xl border border-white/10" aria-label="Menu principale">
+        <button type="button" data-tab="riepilogo" onclick="switchTab('riepilogo')" class="tab-btn tab-btn-active min-w-0 rounded-xl py-2 px-0.5 text-[0.6rem] sm:text-xs font-extrabold transition-all duration-200 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 leading-tight whitespace-nowrap">
+          <span class="text-sm sm:text-xs leading-none">📊</span>
+          <span>Riepilogo</span>
+        </button>
+        <button type="button" data-tab="raccolta" onclick="switchTab('raccolta')" class="tab-btn min-w-0 rounded-xl py-2 px-0.5 text-[0.6rem] sm:text-xs font-bold text-emerald-100 hover:bg-white/10 transition-all duration-200 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 leading-tight whitespace-nowrap">
+          <span class="text-sm sm:text-xs leading-none">🧺</span>
+          <span>Raccolta</span>
+        </button>
+        <button type="button" data-tab="lavori" onclick="switchTab('lavori')" class="tab-btn min-w-0 rounded-xl py-2 px-0.5 text-[0.6rem] sm:text-xs font-bold text-emerald-100 hover:bg-white/10 transition-all duration-200 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 leading-tight whitespace-nowrap">
+          <span class="text-sm sm:text-xs leading-none">🚜</span>
+          <span>Lavori</span>
+        </button>
+        <button type="button" data-tab="statistiche" onclick="switchTab('statistiche')" class="tab-btn min-w-0 rounded-xl py-2 px-0.5 text-[0.6rem] sm:text-xs font-bold text-emerald-100 hover:bg-white/10 transition-all duration-200 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 leading-tight whitespace-nowrap">
+          <span class="text-sm sm:text-xs leading-none">📈</span>
+          <span class="sm:hidden">Statist.</span>
+          <span class="hidden sm:inline">Statistiche</span>
+        </button>
+        <button type="button" data-tab="impostazioni" onclick="switchTab('impostazioni')" class="tab-btn min-w-0 rounded-xl py-2 px-0.5 text-[0.6rem] sm:text-xs font-bold text-emerald-100 hover:bg-white/10 transition-all duration-200 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 leading-tight whitespace-nowrap">
+          <span class="text-sm sm:text-xs leading-none">⚙️</span>
+          <span class="sm:hidden">Impost.</span>
+          <span class="hidden sm:inline">Impostazioni</span>
+        </button>
+      </nav>
+
+      <!-- Scheda Zoom integrata nell'intestazione verde scuro (100% - 150%) -->
+      <div class="mt-2 pt-2 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center justify-between sm:justify-start gap-2">
+          <span class="text-[0.7rem] font-extrabold text-emerald-50">🔍 Zoom carattere</span>
+          <span id="zoom-badge" class="px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-100 border border-amber-300/40 text-[0.68rem] font-extrabold">100%</span>
+        </div>
+        <div class="grid grid-cols-6 gap-1 w-full sm:w-auto">
+          <button type="button" data-zoom="100" onclick="setZoom(100)" class="zoom-quick-btn min-w-0 py-1 px-1 sm:px-2 rounded-lg border text-[0.65rem] sm:text-xs font-extrabold whitespace-nowrap text-center transition">100%</button>
+          <button type="button" data-zoom="110" onclick="setZoom(110)" class="zoom-quick-btn min-w-0 py-1 px-1 sm:px-2 rounded-lg border text-[0.65rem] sm:text-xs font-extrabold whitespace-nowrap text-center transition">110%</button>
+          <button type="button" data-zoom="120" onclick="setZoom(120)" class="zoom-quick-btn min-w-0 py-1 px-1 sm:px-2 rounded-lg border text-[0.65rem] sm:text-xs font-extrabold whitespace-nowrap text-center transition">120%</button>
+          <button type="button" data-zoom="130" onclick="setZoom(130)" class="zoom-quick-btn min-w-0 py-1 px-1 sm:px-2 rounded-lg border text-[0.65rem] sm:text-xs font-extrabold whitespace-nowrap text-center transition">130%</button>
+          <button type="button" data-zoom="140" onclick="setZoom(140)" class="zoom-quick-btn min-w-0 py-1 px-1 sm:px-2 rounded-lg border text-[0.65rem] sm:text-xs font-extrabold whitespace-nowrap text-center transition">140%</button>
+          <button type="button" data-zoom="150" onclick="setZoom(150)" class="zoom-quick-btn min-w-0 py-1 px-1 sm:px-2 rounded-lg border text-[0.65rem] sm:text-xs font-extrabold whitespace-nowrap text-center transition">150%</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenitore Toast / Messaggi -->
+  <div id="toast-container" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- Contenuto Principale -->
+  <main class="max-w-3xl mx-auto px-3 pt-4 space-y-4">
+
+    <!-- ==================== TAB 1: RIEPILOGO ==================== -->
+    <section id="tab-riepilogo" class="space-y-4">
+      <!-- Totale Complessivo -->
+      <div class="bg-sky-200 rounded-2xl shadow-sm border-2 border-sky-300 p-3.5 sm:p-4">
+        <h2 class="text-sm sm:text-base font-extrabold text-sky-950 mb-3 text-center">Totale Complessivo Raccolte</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 items-stretch">
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 flex flex-col justify-start">
+            <div class="text-[0.65rem] font-bold uppercase text-sky-700 leading-tight min-h-[1.75rem]">Olive Nette</div>
+            <div id="tot-olive-q" class="text-lg font-extrabold text-sky-950 leading-tight">0,00 q</div>
+            <div id="tot-olive-kg" class="text-xs font-semibold text-sky-700 flex flex-col leading-snug mt-0.5">
+              <span>0 kg</span>
+              <span>0,0 mis.</span>
+            </div>
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 flex flex-col justify-start">
+            <div class="text-[0.65rem] font-bold uppercase text-sky-700 leading-tight min-h-[1.75rem]">Olio Lordo</div>
+            <div id="tot-olio-lordo-kg" class="text-lg font-extrabold text-sky-950 leading-tight">0,0 kg</div>
+            <div id="tot-olio-lordo-l" class="text-xs font-semibold text-sky-700 leading-snug mt-0.5">0,0 L</div>
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 flex flex-col justify-start">
+            <div class="text-[0.65rem] font-bold uppercase text-sky-700 leading-tight min-h-[1.75rem]">Trattenuta Frantoio</div>
+            <div id="tot-costi" class="text-lg font-extrabold text-sky-950 leading-tight">0,0 kg</div>
+            <div id="tot-raccolte-count" class="text-xs font-semibold text-sky-700 leading-snug mt-0.5">0,0 L trattenuti</div>
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 flex flex-col justify-start">
+            <div class="text-[0.65rem] font-bold uppercase text-sky-700 leading-tight min-h-[1.75rem]">Olio Netto</div>
+            <div id="tot-olio-netto-kg" class="text-lg font-extrabold text-sky-950 leading-tight">0,0 kg</div>
+            <div id="tot-olio-netto-l" class="text-xs font-semibold text-sky-700 leading-snug mt-0.5">0,0 L</div>
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 flex flex-col justify-start">
+            <div class="text-[0.65rem] font-bold uppercase text-sky-700 leading-tight min-h-[1.75rem]">Resa Media</div>
+            <div id="tot-resa" class="text-lg font-extrabold text-sky-950 leading-tight">0,0 %</div>
+            <div id="tot-resa-misura" class="text-xs font-bold text-sky-800 leading-snug mt-0.5">0,00 kg/mis.</div>
+            <div id="tot-moliture-count" class="text-xs font-semibold text-sky-700 leading-snug mt-0.5">0 moliture</div>
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 shadow-sm flex flex-col justify-start">
+            <div class="text-[0.65rem] font-bold uppercase text-sky-700 leading-tight min-h-[1.75rem]">Totale Tuo Olio</div>
+            <div id="tot-mio-olio-kg" class="text-lg font-extrabold text-sky-950 leading-tight">0,0 kg</div>
+            <div id="tot-mio-olio-l" class="text-xs font-semibold text-sky-700 leading-snug mt-0.5">0,0 L</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schede Campagne: CAMPAGNA1' e CAMPAGNA 2 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- Scheda Campagna 1: CAMPAGNA1' -->
+        <div class="bg-emerald-200 rounded-2xl border-2 border-emerald-400 p-3.5 space-y-2.5 shadow-sm">
+          <div class="flex flex-col items-center justify-center gap-1 text-center">
+            <h3 id="card-c1-title" class="text-sm font-extrabold text-emerald-950 uppercase tracking-wide text-center">CAMPAGNA1'</h3>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-950 text-[0.65rem] font-extrabold">100% TUO</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-emerald-50 rounded-xl border border-emerald-200 p-2">
+              <div class="text-[0.65rem] font-bold text-emerald-800">Olive Nette</div>
+              <div id="camp1-olive-q" class="text-base font-extrabold text-emerald-950">0,00 q</div>
+              <div id="camp1-olive-kg" class="text-[0.7rem] text-emerald-700 flex flex-col leading-snug mt-0.5">
+                <span>0 kg</span>
+                <span>0,0 mis.</span>
+              </div>
+            </div>
+            <div class="bg-emerald-50 rounded-xl border border-emerald-200 p-2">
+              <div class="text-[0.65rem] font-bold text-emerald-800">Olio Netto (solo)</div>
+              <div id="camp1-olio-netto-kg" class="text-base font-extrabold text-emerald-950">0,0 kg</div>
+              <div id="camp1-olio-netto-l" class="text-[0.7rem] text-emerald-700">0,0 L</div>
+            </div>
+          </div>
+
+          <!-- Totale tuo olio + 50% Campagna 2 -->
+          <div class="bg-emerald-50 rounded-xl border border-emerald-200 p-2.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[0.65rem] font-extrabold uppercase text-emerald-800 whitespace-nowrap">Totale tuo olio</div>
+              <div class="text-[0.65rem] text-emerald-700 whitespace-nowrap">CAMPAGNA1' + 50% CAMPAGNA 2</div>
+              <div id="camp1-totale-dettaglio-kg" class="text-[0.7rem] font-bold text-emerald-900 whitespace-nowrap tabular-nums mt-0.5">0,0 kg + 0,0 kg</div>
+              <div id="camp1-totale-dettaglio-l" class="text-[0.7rem] font-semibold text-emerald-700 whitespace-nowrap tabular-nums">0,0 L + 0,0 L</div>
+            </div>
+            <div class="text-right">
+              <div id="camp1-totale-con-campagna2-kg" class="text-base font-extrabold text-emerald-950 leading-tight tabular-nums">0,0 kg</div>
+              <div id="camp1-totale-con-campagna2-l" class="text-[0.7rem] font-bold text-emerald-700 tabular-nums">0,0 L</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-[0.7rem] text-emerald-800 pt-1 border-t border-emerald-300">
+            <div class="bg-emerald-50 rounded-lg border border-emerald-200 px-2 py-1.5 min-w-0">
+              <div class="text-[0.62rem] font-bold uppercase text-emerald-800">Olio Lordo</div>
+              <div id="camp1-olio-lordo-l" class="font-extrabold text-emerald-950 leading-tight mt-0.5 break-words">0,0 kg<br/><span class="font-semibold text-emerald-700">0,0 L</span></div>
+            </div>
+            <div class="bg-emerald-50 rounded-lg border border-emerald-200 px-2 py-1.5 min-w-0">
+              <div class="text-[0.62rem] font-bold uppercase text-emerald-800">Quota Frantoio</div>
+              <div id="camp1-quota-l" class="font-extrabold text-emerald-950 leading-tight mt-0.5 break-words">0,0 kg<br/><span class="font-semibold text-emerald-700">0,0 L</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scheda Campagna 2: CAMPAGNA 2 -->
+        <div class="bg-orange-200 rounded-2xl border-2 border-orange-400 p-3.5 space-y-2.5 shadow-sm">
+          <div class="flex flex-col items-center justify-center gap-1 text-center">
+            <h3 id="card-c2-title" class="text-sm font-extrabold text-orange-950 uppercase tracking-wide text-center">CAMPAGNA 2</h3>
+            <span class="px-2 py-0.5 rounded-full bg-orange-50 border border-orange-300 text-orange-950 text-[0.65rem] font-extrabold">50% / 50%</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-orange-50 rounded-xl border border-orange-200 p-2">
+              <div class="text-[0.65rem] font-bold text-orange-800">Olive Nette</div>
+              <div id="camp2-olive-q" class="text-base font-extrabold text-orange-950">0,00 q</div>
+              <div id="camp2-olive-kg" class="text-[0.7rem] text-orange-700 flex flex-col leading-snug mt-0.5">
+                <span>0 kg</span>
+                <span>0,0 mis.</span>
+              </div>
+            </div>
+            <div class="bg-orange-50 rounded-xl border border-orange-200 p-2">
+              <div class="text-[0.65rem] font-bold text-orange-800">Olio Netto Tot.</div>
+              <div id="camp2-olio-netto-kg" class="text-base font-extrabold text-orange-950">0,0 kg</div>
+              <div id="camp2-olio-netto-l" class="text-[0.7rem] text-orange-700">0,0 L</div>
+            </div>
+          </div>
+
+          <!-- Divisione a metà (50% / 50%) -->
+          <div class="bg-orange-50 rounded-xl border border-orange-200 p-2.5">
+            <div class="text-[0.65rem] font-extrabold uppercase text-orange-800 mb-1.5">Divisione a metà (50% / 50%)</div>
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="bg-orange-100/70 rounded-lg p-1.5 border border-orange-200">
+                <div class="text-[0.65rem] font-bold text-orange-900">Tua parte (50%)</div>
+                <div id="camp2-meta-tua-kg" class="text-sm font-extrabold text-orange-950 leading-tight mt-0.5">0,0 kg</div>
+                <div id="camp2-meta-tua-l" class="text-[0.7rem] font-bold text-orange-800">0,0 L</div>
+              </div>
+              <div class="bg-orange-100/70 rounded-lg p-1.5 border border-orange-200">
+                <div class="text-[0.65rem] font-bold text-orange-900">Parte Campagna 2 (50%)</div>
+                <div id="camp2-meta-campagna2-kg" class="text-sm font-extrabold text-orange-950 leading-tight mt-0.5">0,0 kg</div>
+                <div id="camp2-meta-campagna2-l" class="text-[0.7rem] font-bold text-orange-800">0,0 L</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-[0.7rem] text-orange-800 pt-1 border-t border-orange-300">
+            <div class="bg-orange-50 rounded-lg border border-orange-200 px-2 py-1.5 min-w-0">
+              <div class="text-[0.62rem] font-bold uppercase text-orange-800">Olio Lordo</div>
+              <div id="camp2-olio-lordo-l" class="font-extrabold text-orange-950 leading-tight mt-0.5 break-words">0,0 kg<br/><span class="font-semibold text-orange-700">0,0 L</span></div>
+            </div>
+            <div class="bg-orange-50 rounded-lg border border-orange-200 px-2 py-1.5 min-w-0">
+              <div class="text-[0.62rem] font-bold uppercase text-orange-800">Quota Frantoio</div>
+              <div id="camp2-quota-l" class="font-extrabold text-orange-950 leading-tight mt-0.5 break-words">0,0 kg<br/><span class="font-semibold text-orange-700">0,0 L</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulazione Produzione (aggiunta su richiesta dell'utente) -->
+      <div class="bg-white rounded-2xl shadow-sm border-2 border-violet-300 p-3.5 sm:p-4 space-y-3">
+        <h2 class="text-sm sm:text-base font-extrabold text-violet-950 text-center">📊 Simulazione Produzione</h2>
+        <p id="sim-misure-info" class="text-[0.7rem] font-bold text-violet-800 text-center"></p>
+        <p class="text-[0.65rem] font-extrabold uppercase text-violet-900 text-center">Scegli la resa (kg di olio a misura)</p>
+        <div id="sim-resa-buttons" class="grid grid-cols-4 gap-1.5"></div>
+        <div id="simulazione-produzione" class="rounded-lg border border-violet-200 bg-violet-50/60 px-3 py-2.5 text-center"></div>
+        <p id="sim-nota" class="text-[0.65rem] font-semibold text-slate-500 text-center"></p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: RACCOLTA & OLIO ==================== -->
+    <section id="tab-raccolta" class="hidden space-y-4">
+      <div class="bg-sky-100 rounded-2xl shadow-sm border-2 border-sky-300 p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-col items-center gap-1">
+          <div class="w-full flex justify-end">
+            <button type="button" onclick="resetRaccoltaForm()" class="px-2.5 py-1 rounded-lg bg-sky-200/70 hover:bg-sky-200 text-xs font-bold text-sky-900 transition">Pulisci</button>
+          </div>
+          <h2 id="form-raccolta-title" class="text-base sm:text-lg font-extrabold text-sky-950 text-center">Nuova Raccolta &amp; Olio</h2>
+        </div>
+
+        <input type="hidden" id="raccolta-edit-id" value="" />
+
+        <!-- Scelta Campagna -->
+        <div>
+          <label class="block text-sm sm:text-base font-extrabold text-sky-900 mb-1.5 text-center">Campagna / Proprietario</label>
+          <input type="hidden" id="raccolta-campagna" value="camp1" />
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btn-camp1" onclick="selectRaccoltaCampagna('camp1')" class="p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-100 text-emerald-950 font-extrabold text-sm transition shadow-sm">
+              <span id="btn-camp1-label">CAMPAGNA1'</span> (100%)
+            </button>
+            <button type="button" id="btn-camp2" onclick="selectRaccoltaCampagna('camp2')" class="p-2.5 rounded-xl border-2 border-orange-300 bg-orange-50 text-orange-900 font-bold text-sm transition">
+              <span id="btn-camp2-label">CAMPAGNA 2</span> (50/50)
+            </button>
+          </div>
+        </div>
+
+        <!-- Data -->
+        <div>
+          <label for="raccolta-data" class="block text-xs font-bold text-slate-600 mb-1">Data Raccolta</label>
+          <input type="date" id="raccolta-data" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <!-- Orario Inizio e Fine Lavori -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="raccolta-ora-inizio" class="block text-xs font-bold text-slate-600 mb-1">Ora Inizio</label>
+            <input type="time" id="raccolta-ora-inizio" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="raccolta-ora-fine" class="block text-xs font-bold text-slate-600 mb-1">Ora Fine</label>
+            <input type="time" id="raccolta-ora-fine" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <!-- Pesata Trattore (Lordo ⇄ Netto) -->
+        <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-3 space-y-2.5">
+          <div class="flex flex-col items-center justify-center gap-1.5 text-center">
+            <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-amber-950 text-center">🚜 Pesata Trattore (Lordo ⇄ Netto)</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[0.65rem] font-extrabold">Tara: <span id="tara-display">32,4</span> q</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 items-end">
+            <div class="min-w-0">
+              <label for="raccolta-lordo-q" class="block text-[0.7rem] font-bold text-slate-700 mb-1 leading-tight">Lordo (q)</label>
+              <input type="number" step="0.01" inputmode="decimal" id="raccolta-lordo-q" oninput="onLordoQInput()" placeholder="es. 38,5" class="w-full h-10 rounded-xl border-2 border-emerald-400 bg-white px-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="min-w-0">
+              <label for="raccolta-netto-q" class="block text-[0.7rem] font-bold text-emerald-900 mb-1 leading-tight">Netto (q)</label>
+              <input type="number" step="0.01" inputmode="decimal" id="raccolta-netto-q" oninput="onNettoQInput()" placeholder="es. 6,1" class="w-full h-10 rounded-xl border-2 border-emerald-400 bg-emerald-50/70 px-2.5 text-sm font-extrabold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="min-w-0">
+              <label for="raccolta-tara-q" class="block text-[0.7rem] font-bold text-slate-700 mb-1 leading-tight">Tara (q)</label>
+              <input type="number" step="0.01" inputmode="decimal" id="raccolta-tara-q" oninput="onTaraQInput()" value="32.4" class="w-full h-10 rounded-xl border-2 border-emerald-400 bg-white px-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+
+          <p class="text-[0.65rem] text-amber-900/90 font-semibold">Scrivi il <strong>Lordo</strong> per avere il <strong>Netto</strong>, oppure scrivi il <strong>Netto</strong> (o kg / misure) per calcolare il <strong>Lordo</strong>.</p>
+        </div>
+
+        <!-- Olive in kg e Misure -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="raccolta-kg" class="block text-xs font-bold text-slate-600 mb-1">Olive Pulite (kg)</label>
+            <input type="number" step="0.1" inputmode="decimal" id="raccolta-kg" oninput="onOliveKgInput()" placeholder="es. 610" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="raccolta-misure" class="block text-xs font-bold text-slate-600 mb-1">Misure</label>
+            <input type="number" step="0.1" inputmode="decimal" id="raccolta-misure" oninput="onMisureInput()" placeholder="es. 33,9" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div>
+          <label for="raccolta-note" class="block text-xs font-bold text-sky-900 mb-1">Note / Terreno (opzionale)</label>
+          <input type="text" id="raccolta-note" placeholder="es. Contrada Sotto, olive verdi..." class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <!-- Sezione Integrata: Dati Olio & Frantoio (opzionali al momento della raccolta) -->
+        <div class="bg-orange-100 border-2 border-orange-400 rounded-2xl p-3 space-y-2.5 shadow-sm">
+          <div class="flex flex-col items-center justify-center gap-1.5 text-center">
+            <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-orange-950 text-center">🫗 Dati Olio &amp; Frantoio (Lordo ⇄ Netto)</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-200 text-orange-950 border border-orange-400 text-[0.65rem] font-extrabold">Trattenuta: <span id="trattenuta-display">25</span>%</span>
+          </div>
+
+          <p class="text-[0.65rem] text-orange-900/90 font-semibold">Inserisci l'<strong>Olio Lordo</strong> per avere il <strong>Netto</strong>, oppure inserisci direttamente l'<strong>Olio Netto</strong> ricevuto per calcolare il <strong>Lordo</strong> e la trattenuta.</p>
+
+          <!-- Riga 1: Olio Netto (evidenziato) & Trattenuta % -->
+          <div class="grid grid-cols-3 gap-2 items-end">
+            <div>
+              <label for="frantoio-netto-kg" class="block text-[0.7rem] font-bold text-emerald-900 mb-1 whitespace-nowrap">Netto (kg)</label>
+              <input type="number" step="0.1" inputmode="decimal" id="frantoio-netto-kg" oninput="updateFrantoioPreview('nkg')" placeholder="0,0" class="w-full h-10 rounded-xl border-2 border-emerald-400 bg-emerald-50/70 px-2.5 text-sm font-extrabold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="frantoio-netto-l" class="block text-[0.7rem] font-bold text-emerald-900 mb-1 whitespace-nowrap">Netto (L)</label>
+              <input type="number" step="0.1" inputmode="decimal" id="frantoio-netto-l" oninput="updateFrantoioPreview('nl')" placeholder="0,0" class="w-full h-10 rounded-xl border-2 border-emerald-400 bg-emerald-50/70 px-2.5 text-sm font-extrabold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="frantoio-quota-pct" class="block text-[0.7rem] font-bold text-amber-900 mb-1 whitespace-nowrap">Tratt. (%)</label>
+              <input type="number" step="0.5" min="0" max="90" inputmode="decimal" id="frantoio-quota-pct" oninput="updateFrantoioPreview('pct')" value="25" class="w-full h-10 rounded-xl border-2 border-emerald-400 bg-amber-50 px-2.5 text-sm font-extrabold text-amber-950 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+
+          <!-- Riga 2: Olio Lordo & Trattenuta in kg/L -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 items-end">
+            <div>
+              <label for="frantoio-olio-kg" class="block text-[0.7rem] font-bold text-slate-600 mb-1 whitespace-nowrap">Lordo (kg)</label>
+              <input type="number" step="0.1" inputmode="decimal" id="frantoio-olio-kg" oninput="updateFrantoioPreview('kg')" placeholder="0,0" class="w-full h-10 rounded-xl border-2 border-emerald-400 bg-white px-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="frantoio-olio-l" class="block text-[0.7rem] font-bold text-slate-600 mb-1 whitespace-nowrap">Lordo (L)</label>
+              <input type="number" step="0.1" inputmode="decimal" id="frantoio-olio-l" oninput="updateFrantoioPreview('l')" placeholder="0,0" class="w-full h-10 rounded-xl border-2 border-emerald-400 bg-white px-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="frantoio-quota-kg" class="block text-[0.7rem] font-bold text-slate-600 mb-1 whitespace-nowrap">Tratt. (kg)</label>
+              <input type="number" step="0.1" inputmode="decimal" id="frantoio-quota-kg" oninput="updateFrantoioPreview('qkg')" placeholder="0,0" class="w-full h-10 rounded-xl border-2 border-emerald-400 bg-white px-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="frantoio-quota-l" class="block text-[0.7rem] font-bold text-slate-600 mb-1 whitespace-nowrap">Tratt. (L)</label>
+              <input type="number" step="0.1" inputmode="decimal" id="frantoio-quota-l" oninput="updateFrantoioPreview('ql')" placeholder="0,0" class="w-full h-10 rounded-xl border-2 border-emerald-400 bg-white px-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+
+          <!-- Riga 3: Acidità & Extra -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="frantoio-acidita" class="block text-[0.7rem] font-bold text-slate-600 mb-1">Acidità (%)</label>
+              <input type="number" step="0.01" inputmode="decimal" id="frantoio-acidita" placeholder="es. 0,35" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-2.5 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="frantoio-extra" class="block text-[0.7rem] font-bold text-slate-600 mb-1">Extra (€)</label>
+              <input type="number" step="0.01" inputmode="decimal" id="frantoio-extra" placeholder="0,00" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-2.5 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+
+          <!-- Anteprima Netto & Divisione -->
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-xs space-y-1">
+            <div class="flex items-baseline justify-between gap-2 font-bold text-emerald-950">
+              <span>Olio Netto:</span>
+              <span id="prev-netto" class="text-right whitespace-nowrap tabular-nums">0,0 kg (0,0 L)</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 font-semibold text-slate-700">
+              <span>Olio Lordo (calcolato):</span>
+              <span id="prev-lordo" class="text-right whitespace-nowrap tabular-nums">0,0 kg (0,0 L)</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 font-semibold text-amber-800">
+              <span>Trattenuta frantoio:</span>
+              <span id="prev-quota" class="text-right whitespace-nowrap tabular-nums">0,0 kg (0,0 L)</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 font-bold text-amber-900 border-t border-emerald-200 pt-1">
+              <span>Resa per misura (su netto):</span>
+              <span id="prev-resa-misura" class="text-right whitespace-nowrap tabular-nums">0,00 kg/mis.</span>
+            </div>
+            <div id="prev-divisione-row" class="hidden flex items-baseline justify-between gap-2 font-extrabold text-orange-800 border-t border-emerald-200 pt-1">
+              <span>Divisione 50% / 50%:</span>
+              <span id="prev-divisione" class="text-right whitespace-nowrap tabular-nums">0,0 kg a testa</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="saveRaccolta()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-sm transition">
+          💾 Salva Raccolta
+        </button>
+      </div>
+
+      <!-- Elenco Raccolte -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-extrabold text-slate-900">Elenco Raccolte</h3>
+            <span id="count-raccolte-badge" class="text-[0.7rem] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <label for="sort-raccolte" class="text-[0.7rem] font-bold text-slate-600 whitespace-nowrap">Ordina per:</label>
+            <select id="sort-raccolte" onchange="renderAll()" class="rounded-xl border-2 border-emerald-400 bg-emerald-50/40 px-2.5 py-1 text-xs font-bold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="data_desc">Data (più recente)</option>
+              <option value="olio_lordo_desc">Olio Lordo (kg)</option>
+              <option value="olio_netto_desc">Olio Netto (kg)</option>
+              <option value="acidita_asc">Gradazione / Acidità (%)</option>
+              <option value="olive_desc">Olive Raccolte (kg)</option>
+            </select>
+          </div>
+        </div>
+        <div id="lista-raccolte" class="space-y-2">
+          <p class="text-xs text-slate-500 text-center py-4">Nessuna raccolta registrata.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: LAVORI ==================== -->
+    <section id="tab-lavori" class="hidden space-y-4">
+      <div class="bg-sky-100 rounded-2xl shadow-sm border-2 border-sky-300 p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-col items-center gap-1">
+          <div class="w-full flex justify-end">
+            <button type="button" onclick="resetLavoroForm()" class="px-2.5 py-1 rounded-lg bg-sky-200/70 hover:bg-sky-200 text-xs font-bold text-sky-900 transition">Pulisci</button>
+          </div>
+          <h2 id="form-lavoro-title" class="text-base sm:text-lg font-extrabold text-sky-950 text-center">🚜 Nuovo Lavoro</h2>
+        </div>
+
+        <input type="hidden" id="lavoro-edit-id" value="" />
+        <input type="hidden" id="lavoro-tipo" value="Fresatura" />
+
+        <!-- Scelta Campagna / Proprietario -->
+        <div>
+          <label class="block text-sm font-extrabold text-sky-900 mb-1.5 text-center">Campagna / Proprietario</label>
+          <input type="hidden" id="lavoro-campagna" value="camp1" />
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="lavoro-btn-camp1" onclick="selectLavoroCampagna('camp1')" class="p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-100 text-emerald-950 font-extrabold text-sm transition shadow-sm ring-2 ring-emerald-500/30">
+              <span id="lavoro-btn-camp1-label">CAMPAGNA1'</span> (100%)
+            </button>
+            <button type="button" id="lavoro-btn-camp2" onclick="selectLavoroCampagna('camp2')" class="p-2.5 rounded-xl border-2 border-orange-300 bg-orange-50 text-orange-900 font-bold text-sm transition opacity-80 hover:opacity-100">
+              <span id="lavoro-btn-camp2-label">CAMPAGNA 2</span> (50/50)
+            </button>
+          </div>
+        </div>
+
+        <!-- Scelta Tipo di Lavoro -->
+        <div>
+          <label class="block text-sm font-extrabold text-sky-900 mb-1.5 text-center">Tipo di Lavoro</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <button type="button" data-tipo="Fresatura" onclick="selectLavoroTipo('Fresatura')" class="lavoro-tipo-btn p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-100 text-emerald-950 font-extrabold text-xs sm:text-sm transition shadow-sm">
+              🌾 Fresatura
+            </button>
+            <button type="button" data-tipo="Trinciatura" onclick="selectLavoroTipo('Trinciatura')" class="lavoro-tipo-btn p-2.5 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-bold text-xs sm:text-sm transition">
+              🌿 Trinciatura
+            </button>
+            <button type="button" data-tipo="Livellatura" onclick="selectLavoroTipo('Livellatura')" class="lavoro-tipo-btn p-2.5 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-bold text-xs sm:text-sm transition">
+              🚜 Livellatura
+            </button>
+            <button type="button" data-tipo="Diserbante" onclick="selectLavoroTipo('Diserbante')" class="lavoro-tipo-btn p-2.5 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-bold text-xs sm:text-sm transition">
+              🧴 Diserbante
+            </button>
+            <button type="button" data-tipo="Concimazione" onclick="selectLavoroTipo('Concimazione')" class="lavoro-tipo-btn p-2.5 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-bold text-xs sm:text-sm transition">
+              🌱 Concimazione
+            </button>
+            <button type="button" data-tipo="Potatura" onclick="selectLavoroTipo('Potatura')" class="lavoro-tipo-btn p-2.5 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-bold text-xs sm:text-sm transition">
+              ✂️ Potatura
+            </button>
+            <button type="button" data-tipo="Lavori vari" onclick="selectLavoroTipo('Lavori vari')" class="lavoro-tipo-btn p-2.5 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-bold text-xs sm:text-sm transition">
+              🛠️ Lavori vari
+            </button>
+          </div>
+        </div>
+
+        <!-- Data Lavoro -->
+        <div>
+          <label for="lavoro-data" class="block text-xs font-bold text-slate-600 mb-1">Data Lavoro</label>
+          <input type="date" id="lavoro-data" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <!-- Orario Inizio e Fine + Durata -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="lavoro-ora-inizio" class="block text-xs font-bold text-slate-600 mb-1">Ora Inizio</label>
+            <input type="time" id="lavoro-ora-inizio" oninput="updateLavoroDurataPreview()" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="lavoro-ora-fine" class="block text-xs font-bold text-slate-600 mb-1">Ora Fine</label>
+            <input type="time" id="lavoro-ora-fine" oninput="updateLavoroDurataPreview()" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+          <span class="font-bold text-emerald-900">⏱️ Durata stimata:</span>
+          <span id="lavoro-durata-preview" class="font-extrabold text-emerald-950 tabular-nums">—</span>
+        </div>
+
+        <!-- Note -->
+        <div>
+          <label for="lavoro-note" class="block text-xs font-bold text-sky-900 mb-1">Note / Terreno (opzionale)</label>
+          <input type="text" id="lavoro-note" placeholder="es. Contrada Sotto, prodotto usato..." class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <button type="button" onclick="saveLavoro()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-sm transition">
+          💾 Salva Lavoro
+        </button>
+      </div>
+
+      <!-- Elenco Lavori -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-extrabold text-slate-900">Elenco Lavori</h3>
+            <span id="count-lavori-badge" class="text-[0.7rem] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0</span>
+          </div>
+        </div>
+        <div id="lista-lavori" class="space-y-2">
+          <p class="text-xs text-slate-500 text-center py-4">Nessun lavoro registrato per questo anno.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: STATISTICHE ==================== -->
+    <section id="tab-statistiche" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-4 space-y-4">
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900">📈 Confronto CAMPAGNA1' vs CAMPAGNA 2</h2>
+
+        <!-- Olive Nette -->
+        <div class="space-y-2">
+          <h3 class="text-xs font-extrabold uppercase text-slate-600">Olive Nette</h3>
+          <div class="space-y-1.5">
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+                <span class="text-emerald-900">CAMPAGNA1'</span>
+                <span id="chart-ol-c1-val" class="text-emerald-950 font-extrabold">0,00 q • 0 kg • 0,0 mis. (0%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-emerald-100 overflow-hidden">
+                <div id="chart-ol-c1-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+                <span class="text-orange-900">CAMPAGNA 2</span>
+                <span id="chart-ol-c2-val" class="text-orange-950 font-extrabold">0,00 q • 0 kg • 0,0 mis. (0%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-orange-100 overflow-hidden">
+                <div id="chart-ol-c2-bar" class="h-full bg-orange-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Olio Netto -->
+        <div class="space-y-2 pt-2 border-t border-slate-100">
+          <h3 class="text-xs font-extrabold uppercase text-slate-600">Olio Netto</h3>
+          <div class="space-y-1.5">
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+                <span class="text-emerald-900">CAMPAGNA1'</span>
+                <span id="chart-o-c1-val" class="text-emerald-950 font-extrabold">0,0 kg • 0,0 L (0%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-emerald-100 overflow-hidden">
+                <div id="chart-o-c1-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+                <span class="text-orange-900">CAMPAGNA 2</span>
+                <span id="chart-o-c2-val" class="text-orange-950 font-extrabold">0,0 kg • 0,0 L (0%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-orange-100 overflow-hidden">
+                <div id="chart-o-c2-bar" class="h-full bg-orange-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resa Media (%) -->
+        <div class="space-y-2 pt-2 border-t border-slate-100">
+          <h3 class="text-xs font-extrabold uppercase text-slate-600">Resa Media (%)</h3>
+          <div class="space-y-1.5">
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+                <span class="text-emerald-900">CAMPAGNA1'</span>
+                <span id="chart-r-c1-val" class="text-emerald-950 font-extrabold">0,0 %</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-emerald-100 overflow-hidden">
+                <div id="chart-r-c1-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+                <span class="text-orange-900">CAMPAGNA 2</span>
+                <span id="chart-r-c2-val" class="text-orange-950 font-extrabold">0,0 %</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-orange-100 overflow-hidden">
+                <div id="chart-r-c2-bar" class="h-full bg-orange-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resa in Misure (1 misura = 15 kg • Olio Lordo / misure) -->
+        <div class="space-y-2 pt-2 border-t border-slate-100">
+          <h3 class="text-xs font-extrabold uppercase text-slate-600">Resa in Misure (15 kg/mis. • su Lordo)</h3>
+          <div class="space-y-1.5">
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+                <span class="text-emerald-900">CAMPAGNA1'</span>
+                <span id="chart-rm-c1-val" class="text-emerald-950 font-extrabold">0,00 kg/mis. (0,0 mis.)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-emerald-100 overflow-hidden">
+                <div id="chart-rm-c1-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+                <span class="text-orange-900">CAMPAGNA 2</span>
+                <span id="chart-rm-c2-val" class="text-orange-950 font-extrabold">0,00 kg/mis. (0,0 mis.)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-orange-100 overflow-hidden">
+                <div id="chart-rm-c2-bar" class="h-full bg-orange-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: IMPOSTAZIONI ==================== -->
+    <section id="tab-impostazioni" class="hidden space-y-4">
+      <!-- Gestione Anni di Raccolta -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-4 space-y-3">
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900">📅 Anni di Raccolta</h2>
+        <div class="flex items-center gap-2">
+          <input type="number" id="new-year-input" min="2000" max="2100" placeholder="es. 2027" class="flex-1 rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <button type="button" onclick="addNewYearFromSettings()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-extrabold shadow-sm whitespace-nowrap transition">+ Aggiungi Anno</button>
+        </div>
+        <p class="text-[0.7rem] text-slate-500 font-semibold">Dopo aver aggiunto un nuovo anno, puoi passare da un'annata all'altra usando il menu a tendina in alto a destra.</p>
+      </div>
+
+      <!-- Parametri Campagne & Frantoio -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-4 space-y-3">
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900">⚙️ Impostazioni Generali</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="set-camp1-name" class="block text-xs font-bold text-slate-600 mb-1">Nome Campagna 1 (100%)</label>
+            <input type="text" id="set-camp1-name" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="set-camp2-name" class="block text-xs font-bold text-slate-600 mb-1">Nome Campagna 2 (50/50)</label>
+            <input type="text" id="set-camp2-name" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label for="set-tara-q" class="block text-xs font-bold text-slate-600 mb-1">Tara Trattore (q)</label>
+            <input type="number" step="0.1" inputmode="decimal" id="set-tara-q" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="set-trattenuta-pct" class="block text-xs font-bold text-slate-600 mb-1">Trattenuta (%)</label>
+            <input type="number" step="0.5" inputmode="decimal" id="set-trattenuta-pct" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="set-kg-per-misura" class="block text-xs font-bold text-slate-600 mb-1">kg per misura</label>
+            <input type="number" step="0.1" inputmode="decimal" id="set-kg-per-misura" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="set-year" class="block text-xs font-bold text-slate-600 mb-1">Anno Attivo</label>
+            <input type="number" id="set-year" min="2000" max="2100" class="w-full rounded-xl border-2 border-emerald-400 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <button type="button" onclick="saveSettings()" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-sm transition">
+          💾 Salva Impostazioni
+        </button>
+      </div>
+
+      <!-- Backup & Ripristino Dati -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-4 space-y-3">
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900">💾 Backup &amp; Ripristino (JSON)</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" onclick="exportData()" class="py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+            ⬇️ Esporta Backup (JSON)
+          </button>
+          <button type="button" onclick="openImportBox()" class="py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+            ⬆️ Importa Backup (JSON)
+          </button>
+        </div>
+
+        <div id="backup-box" class="hidden space-y-3 pt-2 border-t border-slate-200">
+          <div class="space-y-1.5">
+            <label for="backup-textarea" class="block text-xs font-bold text-slate-700">Testo Backup esportato (puoi copiarlo):</label>
+            <textarea id="backup-textarea" rows="4" readonly class="w-full rounded-xl border border-slate-300 bg-slate-50 p-2 text-xs font-mono focus:outline-none"></textarea>
+            <button type="button" onclick="copyBackupText()" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold transition">
+              📋 Copia Backup JSON
+            </button>
+          </div>
+
+          <div class="space-y-1.5 pt-2 border-t border-slate-200">
+            <label for="import-textarea" class="block text-xs font-bold text-slate-700">Incolla qui il testo JSON da importare:</label>
+            <textarea id="import-textarea" rows="4" placeholder='{"settings": {...}, "raccolte": [...]}' class="w-full rounded-xl border-2 border-amber-400 bg-amber-50/30 p-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="importDataFromText()" class="py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold transition">
+                📥 Importa da testo JSON
+              </button>
+              <label class="cursor-pointer py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-extrabold text-center transition">
+                📁 Scegli file .json
+                <input type="file" accept="*/*" onchange="importData(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+<script src="script.js"></script></body>
+</html>
